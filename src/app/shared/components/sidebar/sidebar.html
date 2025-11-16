@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <app-logo-icon/>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of menuItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        class="nav-item"
+        [class.active]="item.active">
+        <span class="nav-icon">
+          @if (item.icon === 'dashboard') {
+            <app-dashboard-icon/>
+          }
+          @if (item.icon === 'partners') {
+            <app-partners-icon/>
+          }
+          @if (item.icon === 'approvals') {
+            <app-approvals-icon/>
+          }
+        </span>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+</aside>

@@ -1,0 +1,177 @@
+<div class="table-container">
+  <table class="partners-table">
+    <thead>
+    <tr>
+      <th (click)="onSort('id')" class="sortable">
+        <div class="th-content">
+          <span>ID</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'id'">
+              @if (getSortIcon('id') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('id') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('partnerName')" class="sortable">
+        <div class="th-content">
+          <span>Name</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'partnerName'">
+              @if (getSortIcon('partnerName') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('partnerName') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('partnerType')" class="sortable">
+        <div class="th-content">
+          <span>Type</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'partnerType'">
+              @if (getSortIcon('partnerType') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('partnerType') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('contract')" class="sortable">
+        <div class="th-content">
+          <span>Contract</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'contract'">
+              @if (getSortIcon('contract') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('contract') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('grosssales')" class="sortable">
+        <div class="th-content">
+          <span>Gross Sales</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'grosssales'">
+              @if (getSortIcon('grosssales') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('grosssales') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('commissions')" class="sortable">
+        <div class="th-content">
+          <span>Commissions</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'commissions'">
+              @if (getSortIcon('commissions') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('commissions') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor" opacity="0.3"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th (click)="onSort('conversions')" class="sortable">
+        <div class="th-content">
+          <span>Conversions</span>
+          <span class="sort-icon" [class.active]="sortColumn() === 'conversions'">
+              @if (getSortIcon('conversions') === 'asc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 3l3 4H3l3-4z" fill="currentColor"/>
+                </svg>
+              } @else if (getSortIcon('conversions') === 'desc') {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                </svg>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 9L3 5h6l-3 4z" fill="currentColor"/>
+                </svg>
+              }
+            </span>
+        </div>
+      </th>
+      <th class="actions-column"></th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (partner of sortedPartners(); track partner.id) {
+        <tr>
+          <td>{{ partner.id }}</td>
+          <td>{{ partner.partnerName }}</td>
+          <td>{{ partner.partnerType || '-' }}</td>
+          <td>{{ partner.contract }}</td>
+          <td>{{ partner.grosssales | currencyFormat }}</td>
+          <td>{{ partner.commissions | currencyFormat }}</td>
+          <td>{{ partner.conversions }}</td>
+          <td class="actions-cell">
+            <app-button
+              icon="list"
+              variant="primary"
+              size="small"
+              (clicked)="onDelete(partner.id)">
+              Details
+            </app-button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="no-data">No partners found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

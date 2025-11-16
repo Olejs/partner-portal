@@ -1,0 +1,147 @@
+.header {
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: none;
+  min-height: auto;
+
+  @media (max-width: 768px) {
+    padding: 16px 20px;
+  }
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.dropdown-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-table);
+  line-height: 1.3;
+}
+
+.dropdown-icon {
+  color: var(--text-table);
+  transition: transform 0.2s ease;
+  margin-top: 2px;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 220px;
+  background-color: var(--bg-main);
+  z-index: 1000;
+  padding: 4px;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-table);
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--bg-main);
+  }
+
+  &.selected {
+    background-color: rgba(94, 51, 206, 0.08);
+    color: var(--primary-purple);
+  }
+}
+
+.header-subtitle {
+  font-size: 15px;
+  color: var(--text-gray);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--magenta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-initials {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: 0.02em;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.user-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-table);
+  line-height: 1.3;
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--text-gray);
+  font-weight: 400;
+  line-height: 1.3;
+}

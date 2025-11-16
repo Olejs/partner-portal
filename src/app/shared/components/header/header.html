@@ -1,0 +1,38 @@
+<header class="header">
+  <div class="header-left">
+    <div class="dropdown-container">
+      <button class="dropdown-trigger" (click)="toggleDropdown()">
+        <span class="dropdown-title">{{ selectedPowerPlate() }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6" fill="none">
+          <path d="M0.708183 0H8.62168C8.76176 2.99088e-05 8.89867 0.0415889 9.01513 0.119423C9.13159 0.197258 9.22235 0.307874 9.27595 0.437286C9.32955 0.566698 9.34358 0.709096 9.31626 0.846479C9.28894 0.983862 9.2215 1.11006 9.12247 1.20912L5.16572 5.16587C5.03289 5.29866 4.85276 5.37326 4.66493 5.37326C4.47711 5.37326 4.29697 5.29866 4.16414 5.16587L0.207391 1.20912C0.108359 1.11006 0.0409211 0.983862 0.0136024 0.846479C-0.0137163 0.709096 0.000311047 0.566698 0.0539107 0.437286C0.10751 0.307874 0.198276 0.197258 0.314733 0.119423C0.43119 0.0415889 0.568109 2.99088e-05 0.708183 0Z" fill="#031050"/>
+        </svg>
+      </button>
+
+      @if (isDropdownOpen()) {
+        <div class="dropdown-menu">
+          @for (plate of powerPlates; track plate) {
+            <button
+              class="dropdown-item"
+              [class.selected]="plate === selectedPowerPlate()">
+              {{ plate }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <span class="header-subtitle">Dashboard</span>
+  </div>
+
+  <div class="header-right">
+    <div class="user-profile">
+      <div class="user-avatar">
+        <span class="user-initials">HD</span>
+      </div>
+      <div class="user-info">
+        <span class="user-label">TEST</span>
+        <span class="user-label">User</span>
+      </div>
+    </div>
+  </div>
+</header>

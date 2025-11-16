@@ -1,0 +1,49 @@
+<div class="partners-page">
+  <app-partners-toolbar
+    (messagePartners)="onMessagePartners()"
+    (exportList)="onExportList()"
+    (chooseColumns)="onChooseColumns()">
+  </app-partners-toolbar>
+
+  @if (isLoading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading partners data...</p>
+    </div>
+  }
+
+  @else if (error()) {
+    <div class="error-container">
+      <div class="error-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="20" stroke="#E91E63" stroke-width="2" fill="none"/>
+          <path d="M24 16v12M24 32v2" stroke="#E91E63" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="error-title">Failed to Load Partners</h3>
+      <p class="error-message">{{ error() }}</p>
+      <button class="retry-button" (click)="retryLoading()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 8A6 6 0 1 1 8 2v2M8 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Retry
+      </button>
+    </div>
+  }
+
+  @else {
+    <div class="loaded-container">
+      <app-partners-table
+        [partners]="paginatedPartners()"
+        (deletePartner)="onDeletePartner($event)">
+      </app-partners-table>
+
+      <app-pagination
+        [totalItems]="partners().length"
+        [itemsPerPage]="itemsPerPage()"
+        [currentPage]="currentPage()"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+    </div>
+  }
+</div>

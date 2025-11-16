@@ -1,0 +1,110 @@
+.table-container {
+  background-color: var(--bg-white);
+  border-top-left-radius: var(--radius-table);
+  border-top-right-radius: var(--radius-table);
+  overflow: hidden;
+  margin: 0 32px;
+  box-shadow: var(--shadow-sm);
+
+  @media (max-width: 768px) {
+    margin: 0 16px;
+    overflow-x: auto;
+  }
+}
+
+.partners-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    background-color: var(--navy-table-header);
+
+    tr {
+      th {
+        padding: 16px 20px;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--text-white);
+        text-transform: capitalize;
+        white-space: nowrap;
+        letter-spacing: 0.01em;
+
+        &.sortable {
+          cursor: pointer;
+          user-select: none;
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+          }
+        }
+
+        &.actions-column {
+          width: 140px;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: var(--bg-table-row-hover);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        padding: 10px 20px;
+        font-size: 14px;
+        color: var(--text-table);
+        font-weight: 400;
+        line-height: 1.4;
+
+        &.actions-cell {
+          text-align: center;
+        }
+
+        &.no-data {
+          text-align: center;
+          padding: 60px;
+          color: var(--text-gray);
+          font-size: 15px;
+        }
+      }
+    }
+    tr:nth-child(odd) {
+      background-color: #F4F7FE;
+    }
+  }
+}
+
+.th-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-icon {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.4);
+  opacity: 1;
+  flex-shrink: 0;
+
+  &.active {
+    color: var(--text-white);
+    opacity: 1;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}

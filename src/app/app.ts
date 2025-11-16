@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SidebarComponent } from './shared/components/sidebar/sidebar';
+import { HeaderComponent } from './shared/components/header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [RouterOutlet, SidebarComponent, HeaderComponent],
+  template: `
+    <div class="app-container">
+      <app-sidebar />
+      <div class="main-content">
+        <app-header />
+        <router-outlet />
+      </div>
+    </div>
+  `,
+  styleUrls: ['./app.scss']
 })
-export class App {
-  protected readonly title = signal('partner-portal');
+export class AppComponent {
+  title = 'partner-portal';
 }

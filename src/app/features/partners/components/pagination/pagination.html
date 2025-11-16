@@ -1,0 +1,38 @@
+<div class="pagination-container">
+  <div class="pagination-info">
+    <span class="info-text">
+      Showing {{ startItem() }}-{{ endItem() }} of {{ _totalItems() }} entries
+    </span>
+  </div>
+
+  <div class="pagination-controls">
+    <button
+      class="pagination-btn pagination-prev"
+      [disabled]="!canGoPrevious()"
+      (click)="previousPage()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="6" height="8" viewBox="0 0 6 8" fill="none">
+        <path d="M0.5 0.5L5.5 4L0.5 7.5" stroke="#031050" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    @for (page of [1, 2]; track page) {
+      @if (page <= totalPages()) {
+        <button
+          class="pagination-btn pagination-number"
+          [class.active]="page === _currentPage()"
+          (click)="goToPage(page)">
+          {{ page }}
+        </button>
+      }
+    }
+
+    <button
+      class="pagination-btn pagination-next"
+      [disabled]="!canGoNext()"
+      (click)="nextPage()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="6" height="8" viewBox="0 0 6 8" fill="none">
+        <path d="M0.5 0.5L5.5 4L0.5 7.5" stroke="#031050" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
